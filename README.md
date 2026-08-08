@@ -77,6 +77,13 @@ Replace the mock frames with data from CSV/Excel, a governed database query, or 
 
 For unattended delivery, replace draft display only after validating recipient controls, logging, retry behavior, Outlook security prompts, and institutional policy. The commented `mail$Send()` line is intentionally disabled.
 
+## Troubleshooting
+
+- If `COMCreate` fails, confirm Outlook and its profile are configured for the current Windows user.
+- If `.env` values are missing, run from the repository root or load the file with an explicit path.
+- If HTML differs across clients, keep styling simple and test desktop, web, and mobile rendering.
+- Keep `mail$Display()` enabled while developing to prevent unintended sending.
+
 ## Quality checks
 
 Every push runs [`quality.yml`](.github/workflows/quality.yml) on GitHub Actions, which parses
@@ -87,13 +94,6 @@ Rscript -e "parse(file='liquidity_alerts_email.R')"
 ```
 
 End-to-end behaviour must be tested on Windows with a configured Outlook profile.
-
-## Troubleshooting
-
-- If `COMCreate` fails, confirm Outlook and its profile are configured for the current Windows user.
-- If `.env` values are missing, run from the repository root or load the file with an explicit path.
-- If HTML differs across clients, keep styling simple and test desktop, web, and mobile rendering.
-- Keep `mail$Display()` enabled while developing to prevent unintended sending.
 
 ## Author
 
