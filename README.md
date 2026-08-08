@@ -1,20 +1,22 @@
+<div align="center">
+
 # Outlook Alerts Email — R Template
 
-<p align="center">
-  <strong>Build a styled monitoring email and preview it safely in Microsoft Outlook.</strong><br>
-  A sanitized Windows/R template using mock fund data and environment-based configuration.
-</p>
+**Build a styled monitoring email and preview it safely in Microsoft Outlook.**
+A sanitized Windows/R template using mock fund data and environment-based configuration.
 
-<p align="center">
-  <a href="https://www.r-project.org/"><img alt="R" src="https://img.shields.io/badge/R-4.1%2B-276DC3?logo=r&logoColor=white"></a>
-  <a href="https://github.com/tiagoslantunes/r-outlook-alerts-template/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/tiagoslantunes/r-outlook-alerts-template/actions/workflows/quality.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%2B%20Outlook-0078D4?logo=microsoftoutlook&logoColor=white">
-</p>
+[![Quality checks](https://github.com/tiagoslantunes/r-outlook-alerts-template/actions/workflows/quality.yml/badge.svg)](https://github.com/tiagoslantunes/r-outlook-alerts-template/actions/workflows/quality.yml)
+[![R 4.1+](https://img.shields.io/badge/R-4.1+-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
+[![Platform](https://img.shields.io/badge/platform-Windows_+_Outlook-0078D4?logo=microsoftoutlook&logoColor=white)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-3DA639)](LICENSE)
+
+</div>
 
 The script generates three HTML tables, evaluates configurable alert thresholds, and opens an Outlook draft for human review. It contains no real recipients, company references, credentials, or production data.
 
-> This repository is a demonstration template. Review security, compliance, and Outlook automation policies before adapting it to an organization.
+> [!NOTE]
+> This repository is a demonstration template. Review security, compliance, and Outlook
+> automation policies before adapting it to an organization.
 
 ## Highlights
 
@@ -75,15 +77,16 @@ Replace the mock frames with data from CSV/Excel, a governed database query, or 
 
 For unattended delivery, replace draft display only after validating recipient controls, logging, retry behavior, Outlook security prompts, and institutional policy. The commented `mail$Send()` line is intentionally disabled.
 
-## Validation
+## Quality checks
 
-The automated workflow parses the R source on Linux without executing Outlook-specific code:
+Every push runs [`quality.yml`](.github/workflows/quality.yml) on GitHub Actions, which parses
+the R source on Linux without executing any Outlook-specific code:
 
 ```bash
 Rscript -e "parse(file='liquidity_alerts_email.R')"
 ```
 
-End-to-end behavior must be tested on Windows with a configured Outlook profile.
+End-to-end behaviour must be tested on Windows with a configured Outlook profile.
 
 ## Troubleshooting
 
