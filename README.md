@@ -18,6 +18,13 @@ The script generates three HTML tables, evaluates configurable alert thresholds,
 > This repository is a demonstration template. Review security, compliance, and Outlook
 > automation policies before adapting it to an organization.
 
+## Start here
+
+Read [liquidity_alerts_email.R](liquidity_alerts_email.R) and the
+[configuration template](.env.example) to inspect the example without running it.
+The Outlook draft workflow requires Windows and a configured desktop Outlook profile;
+the Linux CI job checks syntax only.
+
 ## Highlights
 
 - Mock data that is safe to run and customize.
@@ -70,6 +77,12 @@ The result opens as an Outlook draft. Review the content and recipients manually
 | `THRESHOLD_SPECIAL` | `3` | Example lower threshold for a special case |
 
 `.env` is ignored by Git. Never commit real recipients, credentials, client names, or confidential data.
+
+## Limitations
+
+- Outlook COM automation requires a compatible Windows desktop Outlook installation.
+- HTML appearance varies by mail client; inspect the displayed draft before delivery.
+- The sample uses mock data and does not implement scheduling, retries, or delivery tracking.
 
 ## Customization
 
